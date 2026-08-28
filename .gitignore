@@ -1,0 +1,7 @@
+# Excel temporary files
+~$*.xlsx
+*.tmp
+
+# System files
+.DS_Store
+Thumbs.db

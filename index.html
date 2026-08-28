@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ratnapura & Kegalle District Land Revenue Portal</title>
+  
+  <!-- Remix Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Application CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-emblem">LR</div>
+        <div class="brand-text">
+          <h1 id="portal-title">ඉඩම් බදු පාලන පද්ධතිය</h1>
+          <span>රත්නපුර & කෑගල්ල</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section-title">ප්‍රධාන මෙනුව (Main Menu)</div>
+        <a href="#" class="nav-item active" data-tab="dashboard">
+          <i class="ri-dashboard-3-line"></i>
+          <span>ප්‍රධාන පුවරුව (Overview)</span>
+        </a>
+
+        <div class="nav-section-title">බදු කාණ්ඩ (Tenure Categories)</div>
+        <a href="#" class="nav-item" data-tab="ltt">
+          <i class="ri-file-paper-2-line"></i>
+          <span>දීර්ඝකාලීන බදු (LTT)</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="at">
+          <i class="ri-plant-line"></i>
+          <span>වාර්ෂික බදු (AT)</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="ht">
+          <i class="ri-home-4-line"></i>
+          <span>නිවාස බදු (HT)</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="udt">
+          <i class="ri-building-2-line"></i>
+          <span>නොදියුණු ඉඩම් (UDT)</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="wt">
+          <i class="ri-drop-line"></i>
+          <span>ජල/විශේෂ බදු (WT)</span>
+        </a>
+
+        <div class="nav-section-title">මෙවලම් (Tools)</div>
+        <a href="#" class="nav-item" data-tab="calculator">
+          <i class="ri-calculator-line"></i>
+          <span>බදු ගණකය (Calculator)</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>පද්ධති අනුවාදය:</strong> v2.6 (2026)</div>
+        <div>ශ්‍රී ලංකා ප්‍රාදේශීය ලේකම් කාර්යාල පාලන පද්ධතිය</div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Sticky Top Header Bar -->
+      <header class="top-header">
+        <div class="search-box" style="flex: 1; max-width: 550px;">
+          <i class="ri-search-line"></i>
+          <input type="text" id="global-search" placeholder="සියලුම පද මගින් සෙවුම (කොට්ඨාශය, නම, ජා.හැ, ගොනු අංකය, ලොට් අංකය)...">
+        </div>
+
+        <div class="header-actions">
+          <button class="lang-toggle-btn" id="lang-toggle-btn">
+            <i class="ri-translate-2"></i>
+            <span>සිංහල</span>
+          </button>
+
+          <button class="btn-icon" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+            <i class="ri-sun-line"></i>
+          </button>
+
+          <button class="btn-primary" onclick="openPaymentModal()">
+            <i class="ri-add-line"></i>
+            <span>ගෙවීමක් සටහන් කරන්න</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Page Content Area -->
+      <main class="content-area" id="content-area">
+        <!-- Injected dynamically by app.js -->
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- Record Payment Modal -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>නව බදු ගෙවීමක් සටහන් කරන්න</h3>
+        <button class="btn-icon" onclick="closePaymentModal()"><i class="ri-close-line"></i></button>
+      </div>
+
+      <div class="form-group">
+        <label>ප්‍රාදේශීය ලේකම් කොට්ඨාශය (DS Division)</label>
+        <select class="form-control" id="modal-division">
+          <option value="කුරුවිට">කුරුවිට (Kuruwita)</option>
+          <option value="ඇහැලියගොඩ">ඇහැලියගොඩ (Eheliyagoda)</option>
+          <option value="ඇඹිලිපිටිය">ඇඹිලිපිටිය (Embilipitiya)</option>
+          <option value="බලංගොඩ">බලංගොඩ (Balangoda)</option>
+          <option value="රත්නපුර">රත්නපුර (Ratnapura)</option>
+          <option value="කෑගල්ල">කෑගල්ල (Kegalle)</option>
+          <option value="දැරණියගල">දැරණියගල (Deraniyagala)</option>
+        </select>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>ජාතික හැඳුනුම්පත් අංකය (NIC)</label>
+          <input type="text" class="form-control" placeholder="e.g. 782451290V">
+        </div>
+        <div class="form-group">
+          <label>ගොනු අංකය (File No)</label>
+          <input type="text" class="form-control" placeholder="e.g. KUR/LD/2026/01">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>ගෙවන ලද බදු මුදල (රු. - LKR)</label>
+        <input type="number" class="form-control" id="modal-amount" placeholder="0.00" value="25000">
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 10px;">
+        <button class="lang-toggle-btn" onclick="closePaymentModal()">වසා දමන්න</button>
+        <button class="btn-primary" onclick="savePaymentRecord()">සුරකින්න</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Data & Logic -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
